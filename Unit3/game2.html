@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Comment Section</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    input, button {
+      padding: 8px;
+      margin-top: 5px;
+    }
+
+    .comment {
+      background: #eee;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+    }
+
+    .actions button {
+      margin-right: 5px;
+      cursor: pointer;
+    }
+
+    .reply {
+      margin-left: 20px;
+      background: #ddd;
+      padding: 5px;
+      margin-top: 5px;
+      border-radius: 5px;
+    }
+
+    .edit-input {
+      width: 70%;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Comment Section</h2>
+
+  <input type="text" id="commentInput" placeholder="Write a comment..." />
+  <button id="addComment">Add Comment</button>
+
+  <div id="commentList"></div>
+</div>
+
+<script>
+  
+  const commentList = document.getElementById("commentList");
+  const input = document.getElementById("commentInput");
+  const addBtn = document.getElementById("addComment");
+
+  // Add Comment
+  addBtn.addEventListener("click", () => {
+    if (input.value.trim() === "") return;
+
+    const comment = document.createElement("div");
+    comment.className = "comment";
+
+    comment.innerHTML = `
+      <p class="text">${input.value}</p>
+      <div class="actions">
+        <button class="like-btn">❤️ Like (<span>0</span>)</button>
+        <button class="reply-btn">💬 Reply</button>
+        <button class="edit-btn">✏️ Edit</button>
+        <button class="delete-btn">🗑️ Delete</button>
+      </div>
+      <div class="replies"></div>
+    `;
+
+    commentList.appendChild(comment);
+    input.value = "";
+  });
+
+  // EVENT DELEGATION
+  commentList.addEventListener("click", function(e) {
+
+    // LIKE
+    if (e.target.classList.contains("like-btn")) {
+      let span = e.target.querySelector("span");
+      span.textContent = parseInt(span.textContent) + 1;
+    }
+
+    // DELETE
+    if (e.target.classList.contains("delete-btn")) {
+      e.target.closest(".comment, .reply").remove();
+    }
+
+    // EDIT
+    if (e.target.classList.contains("edit-btn")) {
+      const parent = e.target.closest(".comment, .reply");
+      const textEl = parent.querySelector(".text") || parent;
+
+      const oldText = textEl.textContent;
+
+      textEl.innerHTML = `
+        <input class="edit-input" value="${oldText}" />
+        <button class="save-btn">Save</button>
+      `;
+    }
+
+    // SAVE EDIT
+    if (e.target.classList.contains("save-btn")) {
+      const input = e.target.previousElementSibling;
+      const newText = input.value;
+
+      const parent = e.target.closest(".comment, .reply");
+
+      if (parent.classList.contains("comment")) {
+        parent.querySelector(".text").textContent = newText;
+      } else {
+        parent.textContent = newText;
+      }
+    }
+
+    // REPLY BOX
+    if (e.target.classList.contains("reply-btn")) {
+      const replyBox = document.createElement("div");
+      replyBox.innerHTML = `
+        <input type="text" placeholder="Write reply..." />
+        <button class="post-reply">Post</button>
+      `;
+      e.target.closest(".comment").querySelector(".replies").appendChild(replyBox);
+    }
+
+    // POST REPLY
+    if (e.target.classList.contains("post-reply")) {
+      const text = e.target.previousElementSibling.value;
+      if (text.trim() === "") return;
+
+      const reply = document.createElement("div");
+      reply.className = "reply";
+      reply.innerHTML = `
+        <span class="text">${text}</span>
+        <div class="actions">
+          <button class="edit-btn">✏️</button>
+          <button class="delete-btn">🗑️</button>
+        </div>
+      `;
+
+      e.target.parentElement.parentElement.appendChild(reply);
+      e.target.parentElement.remove();
+    }
+
+  });
+</script>
+
+</body>
+</html>

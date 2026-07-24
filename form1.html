@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="form1.css">
+</head>
+
+<body>
+    
+<form action="/submit_form" method="post">
+  <label for="fname">First name:</label><br>
+  <input type="text" id="fname" name="fname" required><br>
+  <label for="lname">Last name:</label><br>
+  <input type="text" id="lname" name="lname" required>
+  <br>
+
+  
+  <label for="dob">Date of Birth:</label><br>
+  <input type="date" id="dob" name="dob" required><br><br>
+  <label for="branch">Choose your branch:</label><br>
+  <select id="branch" name="branch">
+    <option value="cse">Computer Science</option>
+    <option value="ece">Electronics</option>
+    <option value="mech">Mechanical</option>
+    <option value="civil">Civil</option><br>
+  </select><br><br>
+  
+    <label>Gender:</label><br>
+    <input type="radio" id="male" name="gender" value="male">
+    <label for="male">Male</label><br>
+    <input type="radio" id="female" name="gender" value="female">
+    <label for="female">Female</label><br>
+    <br>
+    <Email>Email</Email>
+    <input type="text" id="email" required>
+    <br>
+    <button class="btn">submit</button>
+    
+    </form>
+</body>
+
+
+</html>

@@ -1,0 +1,13 @@
+
+.box{
+    border:20px;
+    background-color: yellow;
+}
+.container{
+    border:50px;
+    background-color: blue;
+    margin:15px;
+    padding: 10px;
+    height: 200px;
+    width:200px
+}

@@ -1,0 +1,14 @@
+.gallery{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);/*repeat:shortcut function*/
+    gap: 15px;
+    padding:20px
+}
+.gallery .item{
+    width: 100%;
+    height: auto;
+    border: 2px solid #333;   /* border added */
+    border-radius: 6px;
+    padding: 5px;             /* space between image and border */
+    box-sizing: border-box;
+}

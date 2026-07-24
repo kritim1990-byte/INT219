@@ -1,0 +1,106 @@
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 20px;
+}
+
+/* Card */
+.card {
+    background: #fff;
+    width: 260px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    position: relative;
+    transition: 0.3s ease;
+}
+
+/* Hover lift */
+.card:hover {
+    transform: translateY(-8px);
+}
+
+/* Badge */
+.badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #d8c6f5;
+    color: #5a3ea6;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+/* Image */
+.product-img {
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    margin-top: 10px;
+}
+
+/* Text */
+.card h3 {
+    font-size: 16px;
+    margin: 12px 0 6px;
+    color: #333;
+}
+
+.ship {
+    font-size: 13px;
+    color: #888;
+}
+
+.price {
+    font-weight: bold;
+    margin: 6px 0 14px;
+}
+
+/* Buttons */
+.btn-group {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    flex: 1;
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.25s;
+}
+
+/* Add button */
+.add {
+    background: #eee;
+    color: #555;
+}
+
+.add:hover {
+    background: #ddd;
+}
+
+/* Buy button */
+.buy {
+    background: linear-gradient(45deg, #8a2be2, #c04bff);
+    color: white;
+}
+
+.buy:hover {
+    transform: scale(1.05);
+}
+
+/* 📱 Responsive */
+@media (max-width: 600px) {
+    .container {
+        gap: 20px;
+    }
+
+    .card {
+        width: 90%;
+    }
+}

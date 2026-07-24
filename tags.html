@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HTML5 Demonstration</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico">
+</head>
+<body>
+
+    <!-- Semantic Header -->
+    <header role="banner">
+        <h1>HTML5 Elements Demonstration</h1>
+        <p>This webpage demonstrates HTML5 concepts.</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav role="navigation" aria-label="Main Navigation">
+        <a href="#lists">Lists</a> |
+        <a href="#links">Links</a> |
+        <a href="#media">Media</a> |
+        <a href="#table">Table</a> |
+        <a href="#form">Form</a>
+    </nav>
+
+    <hr>
+
+    <!-- Lists -->
+    <section id="lists">
+        <h2>Lists</h2>
+
+        <h3>Ordered List</h3>
+        <ol>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+        </ol>
+
+        <h3>Unordered List</h3>
+        <ul>
+            <li>Apple</li>
+            <li>Mango</li>
+            <li>Orange</li>
+        </ul>
+
+        <h3>Definition List</h3>
+        <dl>
+            <dt>HTML</dt>
+            <dd>HyperText Markup Language</dd>
+
+            <dt>CSS</dt>
+            <dd>Cascading Style Sheets</dd>
+        </dl>
+    </section>
+
+    <hr>
+
+    <!-- Hyperlinks and Anchors -->
+    <section id="links">
+        <h2>Hyperlinks and Anchors</h2>
+
+        <p>
+            Visit
+            <a href="https://www.google.com" target="_blank">
+                Google
+            </a>
+        </p>
+
+        <p>
+            <a href="#form">Go to Form Section</a>
+        </p>
+    </section>
+
+    <hr>
+
+    <!-- Images and Media -->
+    <section id="media">
+        <h2>Images and Media Embedding</h2>
+
+        <h3>Image</h3>
+        <img src="image.jpg" alt="Sample Image" width="300">
+
+        <h3>Audio</h3>
+        <audio controls>
+            <source src="audio.mp3" type="audio/mpeg">
+            Audio not supported.
+        </audio>
+
+        <h3>Video</h3>
+        <video width="300" controls>
+            <source src="video.mp4" type="video/mp4">
+            Video not supported.
+        </video>
+    </section>
+
+    <hr>
+
+    <!-- Table -->
+    <section id="table">
+        <h2>HTML Table</h2>
+
+        <table border="1">
+            <caption>Student Information</caption>
+
+            <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Course</th>
+            </tr>
+
+            <tr>
+                <td>101</td>
+                <td>Kriti</td>
+                <td>B.Tech</td>
+            </tr>
+
+            <tr>
+                <td>102</td>
+                <td>Rahul</td>
+                <td>MCA</td>
+            </tr>
+        </table>
+    </section>
+
+    <hr>
+
+    <!-- Form -->
+    <section id="form">
+        <h2>HTML Form Demonstration</h2>
+
+        <form action="submit.php" method="post">
+
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name"
+                   required aria-label="Name">
+            <br><br>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            <br><br>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password"
+                   name="password" minlength="6" required>
+            <br><br>
+
+            <label for="age">Age:</label>
+            <input type="number" id="age"
+                   name="age" min="18" max="60">
+            <br><br>
+
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" name="dob">
+            <br><br>
+
+            <label for="color">Favorite Color:</label>
+            <input type="color" id="color" name="color">
+            <br><br>
+
+            <label for="resume">Upload File:</label>
+            <input type="file" id="resume" name="resume">
+            <br><br>
+
+            <label>Gender:</label><br>
+
+            <input type="radio" id="male"
+                   name="gender" value="Male">
+            <label for="male">Male</label>
+
+            <input type="radio" id="female"
+                   name="gender" value="Female">
+            <label for="female">Female</label>
+
+            <br><br>
+
+            <label>Skills:</label><br>
+
+            <input type="checkbox" id="html"
+                   name="skill1" value="HTML">
+            <label for="html">HTML</label>
+
+            <input type="checkbox" id="css"
+                   name="skill2" value="CSS">
+            <label for="css">CSS</label>
+
+            <input type="checkbox" id="js"
+                   name="skill3" value="JavaScript">
+            <label for="js">JavaScript</label>
+
+            <br><br>
+
+            <label for="course">Select Course:</label>
+
+            <select id="course" name="course">
+                <option>B.Tech</option>
+                <option>BCA</option>
+                <option>MCA</option>
+                <option>M.Tech</option>
+            </select>
+
+            <br><br>
+
+            <label for="message">Feedback:</label><br>
+
+            <textarea id="message"
+                      name="message"
+                      rows="4"
+                      cols="40"></textarea>
+
+            <br><br>
+
+            <button type="submit">Submit</button>
+            <button type="reset">Reset</button>
+
+        </form>
+    </section>
+
+    <hr>
+
+    <!-- Article -->
+    <article>
+        <h2>Article Example</h2>
+        <p>
+            This is an article section demonstrating
+            the HTML5 article element.
+        </p>
+    </article>
+
+    <!-- Aside -->
+    <aside role="complementary">
+        <h3>Aside Section</h3>
+        <p>
+            This content is related but separate from
+            the main content.
+        </p>
+    </aside>
+
+    <hr>
+
+    <!-- Footer -->
+    <footer role="contentinfo">
+        <p>&copy; 2026 HTML5 Demo Page</p>
+    </footer>
+
+</body>
+</html>

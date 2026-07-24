@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Animal Puzzle Game</title>
+
+<style>
+  body {
+    text-align: center;
+    font-family: Arial;
+    background: #f0f8ff;
+  }
+
+  h1 {
+    margin: 20px;
+  }
+
+  .container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+  }
+
+  .pieces, .board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    gap: 5px;
+  }
+
+  .piece, .slot {
+    width: 100px;
+    height: 100px;
+    border: 2px solid #333;
+    background-size: 300px 300px;
+  }
+
+  .piece {
+    cursor: grab;
+  }
+
+  .slot {
+    background-color: #d3d3d3;
+  }
+
+  button {
+    margin-top: 20px;
+    padding: 10px 20px;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Animal Puzzle Game</h1>
+<p>Drag the animal pieces into the correct spots</p>
+
+<div class="container">
+  <div class="pieces" id="pieces"></div>
+  <div class="board" id="board"></div>
+</div>
+
+<button onclick="resetGame()">Restart</button>
+
+<script>
+const imageURL = "https://images.unsplash.com/photo-1546182990-dffeafbe841d"; // Dog image
+const size = 3;
+
+const piecesContainer = document.getElementById("pieces");
+const board = document.getElementById("board");
+
+let pieces = [];
+
+function createGame() {
+  pieces = [];
+  piecesContainer.innerHTML = "";
+  board.innerHTML = "";
+
+  // Create puzzle pieces
+  for (let i = 0; i < size * size; i++) {
+    const piece = document.createElement("div");
+    piece.classList.add("piece");
+    piece.draggable = true;
+    piece.dataset.index = i;
+
+    const x = (i % size) * 100;
+    const y = Math.floor(i / size) * 100;
+
+    piece.style.backgroundImage = `url(${imageURL})`;
+    piece.style.backgroundPosition = `-${x}px -${y}px`;
+
+    pieces.push(piece);
+  }
+
+  // Shuffle pieces
+  pieces.sort(() => Math.random() - 0.5);
+  pieces.forEach(p => piecesContainer.appendChild(p));
+
+  // Create board slots
+  for (let i = 0; i < size * size; i++) {
+    const slot = document.createElement("div");
+    slot.classList.add("slot");
+    slot.dataset.index = i;
+    board.appendChild(slot);
+  }
+}
+
+// Drag Start
+piecesContainer.addEventListener("dragstart", e => {
+  e.dataTransfer.setData("pieceIndex", e.target.dataset.index);
+});
+
+// Allow drop
+board.addEventListener("dragover", e => {
+  e.preventDefault();
+});
+
+// Drop logic
+board.addEventListener("drop", e => {
+  e.preventDefault();
+
+  if (!e.target.classList.contains("slot")) return;
+
+  const pieceIndex = e.dataTransfer.getData("pieceIndex");
+
+  const piece = [...piecesContainer.children].find(
+    p => p.dataset.index === pieceIndex
+  );
+
+  if (!piece || e.target.children.length > 0) return;
+
+  e.target.appendChild(piece);
+
+  checkWin();
+});
+
+// Check completion
+function checkWin() {
+  const slots = document.querySelectorAll(".slot");
+  let correct = true;
+
+  slots.forEach(slot => {
+    const piece = slot.firstChild;
+    if (!piece || piece.dataset.index !== slot.dataset.index) {
+      correct = false;
+    }
+  });
+
+  if (correct) {
+    setTimeout(() => alert("🎉 You completed the Animal Puzzle!"), 100);
+  }
+}
+
+// Reset game
+function resetGame() {
+  createGame();
+}
+
+createGame();
+</script>
+
+</body>
+</html>
